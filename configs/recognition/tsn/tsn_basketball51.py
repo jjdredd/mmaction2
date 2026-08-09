@@ -162,7 +162,10 @@ optim_wrapper = dict(
 # ======================================================
 # Evaluation
 # ======================================================
-val_evaluator = dict(type='AccMetric')
+val_evaluator = dict(
+    type='AccMetric',
+    metric_list=('top_k_accuracy', 'mean_class_accuracy'),
+    metric_options=dict(top_k_accuracy=dict(topk=2)))
 test_evaluator = val_evaluator
 
 # ======================================================
